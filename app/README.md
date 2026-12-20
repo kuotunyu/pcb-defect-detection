@@ -4,7 +4,7 @@ emoji: 🔬
 colorFrom: gray
 colorTo: blue
 sdk: gradio
-sdk_version: 6.19.0
+sdk_version: 6.34.0
 app_file: app.py
 python_version: "3.11"
 license: agpl-3.0
@@ -24,11 +24,16 @@ The Gradio app presents the project as a Traditional Chinese PCB review workstat
 - `Live inference`: appears only after the model contract passes, its ONNX SHA-256 matches, and the runtime session initializes.
 - `Degraded`: preserves the page and shows a scoped inline error when evidence or a release-approved model cannot be loaded.
 
-Run from the repository root:
+To use the local UI lock derived from the Space requirements on Windows, run these commands from the repository root in a fresh environment. The root lock still pins the earlier Gradio and Pillow versions for the combined development environment.
 
-```powershell
-uv run --locked --no-editable --extra app python -m app.app
-```
+~~~powershell
+$venv = Join-Path $env:TEMP ("pcb-app-" + [guid]::NewGuid())
+uv venv --python 3.11 $venv
+$python = Join-Path $venv "Scripts\python.exe"
+uv --no-config pip sync --python $python --only-binary :all: --require-hashes tools/ui/requirements.lock.txt
+& $python -m app.app --check
+& $python -m app.app
+~~~
 
 The PCB preview is original synthetic artwork labeled `介面示意 · 非模型輸出`. Dataset images and examples are not bundled because the upstream dataset license has not been verified by this project.
 
