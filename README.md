@@ -19,17 +19,18 @@
 
 ### 本機啟動
 
-```powershell
-uv run --locked --no-editable --extra app python -m app.app
-```
+使用 Python 3.11 或 3.12，在專案根目錄執行。展示環境獨立安裝，不需要訓練套件、CUDA 或 TensorRT。
 
-<details>
-<summary>Windows 中文路徑注意事項</summary>
+~~~powershell
+$venv = Join-Path $env:TEMP ("pcb-app-" + [guid]::NewGuid())
+uv venv --python 3.11 $venv
+$python = Join-Path $venv "Scripts\python.exe"
+uv --no-config pip sync --python $python --only-binary :all: --require-hashes tools/ui/requirements.lock.txt
+& $python -m app.app --check
+& $python -m app.app
+~~~
 
-- Python 3.11 在 CP950 locale 下可能無法解析 editable-install `.pth` 的中文字路徑。
-- 建議 clone 到純 ASCII 路徑，並沿用 `--no-editable`；CI 也採 non-editable install。
-
-</details>
+[展示環境的版本與更新方式](tools/ui/README.md)。根目錄的歷史訓練環境仍使用原鎖檔，不要把兩套相依安裝到同一個環境。
 
 目前啟動後會進入 Recorded evidence mode。未來只有在 `model_contract.json` 宣告 `passed`、artifact SHA-256 相符且 ONNX session 建立成功時，才會顯示上傳與 `執行偵測` 控制項。
 
