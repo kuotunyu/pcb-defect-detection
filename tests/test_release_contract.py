@@ -353,7 +353,7 @@ def test_l4_notebook_verifies_before_locked_install_benchmark_package_and_succes
         "sys.path.insert(0, str(REPO / 'src'))",
         "parent = L4ParentIdentity.parse(",
         "verify_l4_parent_inputs(PARENT_WORKSPACE, PARENT_DATASET, parent)",
-        "'pip', 'install', '--quiet', 'uv==0.11.18'",
+        "'pip', 'install', '--quiet', 'uv==0.13.4'",
         "subprocess.run([UV, 'sync', '--locked', '--no-editable'",
         "def run_project_json(",
         "VERIFY_INPUTS_SCRIPT = r'''",
@@ -1402,7 +1402,7 @@ def test_notebooks_are_thin_unexecuted_and_require_immutable_handoff_values() ->
                 compile("".join(cell["source"]), f"{relative}:{cell}", "exec")
         assert "PASTE_FINAL_BUNDLE_SHA256" in code
         assert "PASTE_FINAL_GIT_SHA" in code
-        assert "uv==0.11.18" in code
+        assert "uv==0.13.4" in code
         assert "--locked" in code
         assert "--no-editable" in code
         assert "--reinstall-package', 'pcb-defect'" in code
