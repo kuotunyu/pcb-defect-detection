@@ -181,7 +181,7 @@ def _lobo_repo(tmp_path: Path, results: dict[str, tuple[float, float] | None]) -
     )
     prereg = repo / "docs" / "lobo-preregistration.md"
     prereg.parent.mkdir(parents=True, exist_ok=True)
-    prereg.write_text("# pre-registration\n", encoding="utf-8")
+    prereg.write_bytes(b"# pre-registration\n")
     return repo
 
 
