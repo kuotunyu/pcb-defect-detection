@@ -361,12 +361,12 @@ flowchart TB
 ### 1. 安裝環境套件
 
 ```bash
-# 建立虛擬環境並安裝依賴
-uv sync --locked --no-editable
+# 測試會匯入 Gradio 和 OpenCV。此環境與上方的獨立展示環境分開，不需安裝訓練套件。
+uv sync --locked --no-editable --extra app
 
-# 執行單元測試與程式碼風格稽核
-uv run python -m pytest -v
-uv run ruff check .
+# 沿用剛才安裝的套件，避免重新同步時移除展示相依。
+uv run --no-sync python -m pytest -v
+uv run --no-sync ruff check .
 ```
 
 ### 2. 資料集下載與防洩漏前處理
